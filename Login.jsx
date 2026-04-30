@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-magic: #F8FAFC;
+  --primary-accent: #003366;
+  --secondary-accent: #004085;
+  --tertiary: #0056b3;
+  --text-dark: #001122;
+  --text-muted: #002244;
+  --text-on-accent: #F8FAFC;
+}
+
+@layer base {
+  html {
+    font-size: 17px; /* Increased base font size */
+  }
+
+  * {
+    @apply border-blue-100;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#001122] antialiased;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    @apply text-[#001122] font-bold tracking-tight;
+  }
+
+  .font-formal {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#F8FAFC];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#003366]/20 rounded-full hover:bg-[#003366]/40 transition-colors;
+  }
+}
+
+@layer components {
+  /* Magical Glass Card */
+  .glass-card {
+    @apply bg-white rounded-[32px] border border-blue-50;
+    box-shadow: 0 10px 40px rgba(0, 15, 31, 0.04);
+  }
+
+  /* Buttons */
+  .btn-saffron {
+    @apply px-10 py-5 rounded-full font-bold transition-all duration-500 uppercase tracking-[0.25em] text-[12px];
+    background: #003366;
+    color: #F8FAFC;
+    box-shadow: 0 15px 35px rgba(0, 51, 102, 0.2);
+    @apply hover:-translate-y-1 hover:shadow-2xl active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-10 py-5 rounded-full font-bold border-2 border-[#003366] text-[#003366] transition-all duration-500 uppercase tracking-[0.25em] text-[12px];
+    @apply hover:bg-[#003366] hover:text-[#F8FAFC] active:scale-95;
+  }
+
+  /* Form Elements */
+  .form-input {
+    @apply w-full px-8 py-5 rounded-2xl bg-white border border-blue-100/60 text-[#001122] font-semibold
+           placeholder-[#001122]/30 focus:outline-none focus:ring-4 focus:ring-[#003366]/5 focus:border-[#003366]/40
+           transition-all duration-300 text-[16px];
+  }
+
+  .form-label {
+    @apply block text-[13px] font-bold text-[#001122] mb-3 ml-2 uppercase tracking-[0.18em] opacity-60;
+  }
+
+  /* Static Metadata Heading */
+  .badge-magic {
+    @apply inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full font-sans text-[12px] font-bold text-[#003366] tracking-[0.2em] uppercase;
+    background: #F0F7FF;
+    border: 1px solid rgba(0, 51, 102, 0.1);
+  }
+
+  /* Section header */
+  .section-header {
+    @apply flex items-center gap-6 mb-12;
+  }
+
+  .section-header-icon {
+    @apply w-16 h-16 rounded-3xl bg-[#003366] text-white flex items-center justify-center shadow-xl flex-shrink-0;
+  }
+
+  /* Spinner */
+  .spinner {
+    @apply w-10 h-10 border-4 border-blue-50 border-t-[#003366] rounded-full animate-spin;
+  }
+}
+
+/* Base Utility for Invisible Text Fix */
+.text-high-contrast {
+  @apply text-[#001122] opacity-100 !important;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2s infinite ease-in-out;
+}
